@@ -1,0 +1,28 @@
+# vg-ms-alertas standalone. Se une a la red privada vg-network creada por vg-ms-api-gateway/docker-compose.yml:
+# solo el gateway publica puertos hacia el exterior (SEC-012).
+# Acceso directo para debug local: docker compose run --rm -p 127.0.0.1:9003:9003 vg-ms-alertas
+
+services:
+  vg-ms-alertas:
+    build: .
+    image: 50luisangelsanchezromero/vg-ms-alertas:1.6
+    container_name: vg-ms-alertas
+    expose:
+      - "9003"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      SERVER_PORT: 9003
+      SPRING_DATA_MONGODB_URI: ${SPRING_DATA_MONGODB_URI:?SPRING_DATA_MONGODB_URI is required}
+      KEYCLOAK_ISSUER_URI: ${KEYCLOAK_ISSUER_URI:?KEYCLOAK_ISSUER_URI is required}
+      KEYCLOAK_JWK_SET_URI: ${KEYCLOAK_JWK_SET_URI:?KEYCLOAK_JWK_SET_URI is required}
+      SERVICES_INCIDENTES_URL: ${SERVICES_INCIDENTES_URL:?SERVICES_INCIDENTES_URL is required}
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    restart: unless-stopped
+    networks:
+      - vg-network
+
+networks:
+  vg-network:
+    external: true

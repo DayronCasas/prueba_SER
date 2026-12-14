@@ -1,18 +1,13 @@
 # prueba_SER
 
-Fragmentos del backend `vg-ms-alerts` y de la aplicación mobile con comentarios para explicar la seguridad en la exposición.
+Repositorio de presentación para el proyecto Cañete Seguro.
 
-## Backend: OWASP API Security
+## Backend completo: `vg-ms-alerts`
 
-- `vg-ms-alerts/.../AlertQueryService.java`: API1/BOLA, valida propietario y organización antes de devolver una alerta.
-- `vg-ms-alerts/.../SecurityConfig.java`: API5, aplica roles por endpoint; API2, valida el JWT, el emisor y la audiencia.
-- `vg-ms-alerts/.../AlertDtoMapper.java`: API3, toma identidad y organización del contexto autenticado y no del JSON enviado.
+El directorio `vg-ms-alerts/` contiene el microservicio completo y sus archivos versionados: código, pruebas, Docker, documentación y configuración de CI. La configuración personal `.env` no se incluye; usa `.env.example` como referencia.
 
-## Mobile: manejo de sesión
+OWASP y seguridad: revisa `vg-ms-alerts/src/main/java/pe/edu/vallegrande/vgmsalerts/application/usecase/AlertQueryService.java`, `.../infrastructure/security/SecurityConfig.java` y `.../infrastructure/adapter/in/rest/mapper/AlertDtoMapper.java`.
 
-- `mobile/src/services/api/api-client.ts`: adjunta el JWT como Bearer en las solicitudes.
-- `mobile/src/store/auth.store.tsx`: persiste y elimina la sesión local.
-- `mobile/src/utils/storage.ts`: usa Expo SecureStore en iOS/Android y AsyncStorage en web.
-- `mobile/app/(alerts)/_layout.tsx`: redirige si no hay sesión; la autorización real se valida en el backend.
+## Mobile
 
-Este repositorio contiene únicamente los archivos comentados para la presentación; no es una copia completa ni ejecutable de ambos proyectos.
+El directorio `mobile/` contiene por ahora los archivos comentados que sirven para presentar el manejo de sesión y el envío del token. El proyecto mobile completo se subirá al repositorio y rama que indique el usuario.

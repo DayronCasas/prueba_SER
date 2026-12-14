@@ -146,3 +146,4 @@ public class AlertDtoMapper {
         return domains.stream().map(this::toResponse).toList();
     }
 }
+

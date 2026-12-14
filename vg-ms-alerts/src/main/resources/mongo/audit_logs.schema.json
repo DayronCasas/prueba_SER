@@ -1,0 +1,46 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "AuditLog",
+    "required": [
+      "actor_id",
+      "action",
+      "result",
+      "timestamp"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": ["objectId", "string"]
+      },
+      "actor_id": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 150
+      },
+      "organization_id": {
+        "bsonType": ["string", "null"],
+        "maxLength": 100
+      },
+      "action": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "resource_id": {
+        "bsonType": ["string", "null"],
+        "maxLength": 150
+      },
+      "result": {
+        "bsonType": "string",
+        "enum": ["SUCCESS", "FAILED", "FAILURE", "DENIED"]
+      },
+      "details": {
+        "bsonType": ["string", "null"],
+        "maxLength": 2000
+      },
+      "timestamp": {
+        "bsonType": "date"
+      }
+    }
+  }
+}
