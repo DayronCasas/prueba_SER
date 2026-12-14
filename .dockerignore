@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-web-test
+.expo
+.git
+.gitignore
+.agents
+.cursor
+*.md
+.env
+.env.local
+.DS_Store
+coverage
+*.log
+android
+ios
